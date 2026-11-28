@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-06-14
-;; Last modified: 2026-11-25
+;; Last modified: 2026-11-28
 
 ;;; Commentary:
 
@@ -87,6 +87,11 @@
   :init
   (defalias '+fzf-project 'fzf-projectile)
   (+super-project-define-commands '+fzf-project)) ; Define a super-project variant of `+fzf-project'
+
+
+;; Fast and polyglot tool for code structural search, lint, rewriting at large scale
+(use-package ast-grep
+  :ensure t)
 
 
 (provide 'me-nav)
