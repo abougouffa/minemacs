@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-26
+;; Last modified: 2026-11-28
 
 ;;; Commentary:
 
@@ -69,11 +69,6 @@
   :bind ( :map magit-status-mode-map
           ("_" . magit-gerrit-mode)
           ("M-_" . magit-gerrit-dispatch)))
-
-
-;; Gerrit integration via the REST API
-(use-package gerrit
-  :ensure t)
 
 
 ;; Store EIEIO objects using EmacSQL
