@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-06-26
-;; Last modified: 2026-10-29
+;; Last modified: 2026-11-28
 
 ;;; Commentary:
 
@@ -320,6 +320,16 @@ Relevant: `minemacs-project-hook'."
             (match
              `((add-to-list 'auto-minor-mode-alist (cons ,match #',name)))))))))
 
+
+
+;; TWEAK: When switching to a non-project directory, propose to create a project marker
+(+advice-add
+ 'project-switch-project :around
+ (+defun project-switch-project--maybe-create-marker (orig-fn dir)
+   (when (and (not (project-current nil dir)) (y-or-n-p (format "Directory %S doesn't seem to be a project, create a marker? " dir)))
+     (with-temp-file (expand-file-name ".project" dir))
+     (project--clear-cache)) ; Invalidate the cache so the next `funcall' works correctly
+   (funcall orig-fn dir)))
 
 (provide 'me-project-x)
 ;;; me-project-x.el ends here
