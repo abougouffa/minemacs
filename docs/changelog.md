@@ -2,6 +2,25 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v16.0.0](https://github.com/abougouffa/minemacs/compare/0820da7355ff84c7645f77586727817e6853fb7f..v16.0.0) - 2026-11-29
+#### Tweaks
+- (**on-demand/plantuml**) update the PlantUML jar - ([f792b07](https://github.com/abougouffa/minemacs/commit/f792b07769b16dd10975cdfeaf0f0ecbc4154d45)) - [@abougouffa](https://github.com/abougouffa)
+- (**otpp**) group local projects (with no super project) in a tab group - ([37e333a](https://github.com/abougouffa/minemacs/commit/37e333a7cdf069def7a389cf60e7b8f4b3bedacb)) - [@abougouffa](https://github.com/abougouffa)
+- (**project-x**) propose to mark as project when switching to a non-project directory - ([9bab0de](https://github.com/abougouffa/minemacs/commit/9bab0de5b4bfc52308a9d958ea85e5a795b813c0)) - [@abougouffa](https://github.com/abougouffa)
+- bump pacakges versions - ([934872d](https://github.com/abougouffa/minemacs/commit/934872d46e0c9d1f979643bad90b05fdc31bc09c)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([24e840d](https://github.com/abougouffa/minemacs/commit/24e840df4f9788c9a9194215d4426f72d7472268)) - [@abougouffa](https://github.com/abougouffa)
+#### Features
+- (**nav**) add support for `ast-grep` - ([879cd89](https://github.com/abougouffa/minemacs/commit/879cd892b853c9f4ea65932c72adcae8c408e26f)) - [@abougouffa](https://github.com/abougouffa)
+- (**vc**) make `gerrit` obsolete, the new `magit-gerrit` does the job - ([c5a1c83](https://github.com/abougouffa/minemacs/commit/c5a1c830ee0c7be9475e3f8e11185957224fb361)) - [@abougouffa](https://github.com/abougouffa)
+- (**vc**) replace `repo` with the new `magit-repotool` - ([16469bd](https://github.com/abougouffa/minemacs/commit/16469bda53b9e3df73442377ca498f53cd0de0b2)) - [@abougouffa](https://github.com/abougouffa)
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) remove obsolete aliases - ([050c554](https://github.com/abougouffa/minemacs/commit/050c554d803f484549debd8ccd49294c814823da)) - [@abougouffa](https://github.com/abougouffa)
+#### Bug Fixes
+- (**bootstrap**) catch package source changes in the config - ([fe93793](https://github.com/abougouffa/minemacs/commit/fe937931a104a7b0da7a121d2141ebda86ec6ba0)) - [@abougouffa](https://github.com/abougouffa)
+- (**ghostel**) set the variable at the right time - ([0820da7](https://github.com/abougouffa/minemacs/commit/0820da7355ff84c7645f77586727817e6853fb7f)) - [@abougouffa](https://github.com/abougouffa)
+- account for nil `emacs-repository-version` - ([1c13252](https://github.com/abougouffa/minemacs/commit/1c1325270ebe661e4976f0e1b8df6ba888fef514)) - [@abougouffa](https://github.com/abougouffa)
+
+- - -
+
 ## [v15.4.0](https://github.com/abougouffa/minemacs/compare/daed1b0174f54ef153c7e4a3f769b6ce99c17ee8..v15.4.0) - 2026-11-25
 #### Tweaks
 - (**crux**) don't bind `crux-transpose-windows` - ([80047aa](https://github.com/abougouffa/minemacs/commit/80047aa62c7acbaf9da819353dbdf0b9c9f7bd70)) - [@abougouffa](https://github.com/abougouffa)
