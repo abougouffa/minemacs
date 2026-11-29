@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-17
-;; Last modified: 2026-11-25
+;; Last modified: 2026-11-29
 
 ;;; Commentary:
 
@@ -357,10 +357,6 @@ archives while declared with `:vc') are reinstalled from the declared source."
     (compile (concat (shell-quote-argument (car command-line-args))
                      " --batch --eval='(minemacs-packages-bump)' --script "
                      (shell-quote-argument user-init-file)))))
-
-(define-obsolete-function-alias 'minemacs-upgrade 'minemacs-packages-upgrade "v15.4.0")
-(define-obsolete-function-alias 'minemacs-bump-packages 'minemacs-packages-bump "v15.4.0")
-(define-obsolete-function-alias 'minemacs-bump-packages-async 'minemacs-packages-bump-async "v15.4.0")
 
 (defun minemacs-packages-upgrade (pull)
   "Upgrade the packages to the versions saved in `minemacs-packages-lockfile'.

@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-11-29
-;; Last modified: 2026-11-23
+;; Last modified: 2026-11-29
 
 ;;; Commentary:
 
@@ -56,7 +56,6 @@ Ex: (+varplist-get \\='(:a \\='a :b \\='b1 \\='b2) :b) -> \\='(b1 b2)."
     keys))
 
 ;; Inspired by: https://emacs.stackexchange.com/q/33892/12534
-(define-obsolete-function-alias '+alist-set '+alist-set! "v14.5.0")
 (defmacro +alist-set! (key val alist &optional symbol)
   "Set property KEY to VAL in ALIST. Return new alist.
 This creates the association if it is missing, and otherwise sets the cdr of the
