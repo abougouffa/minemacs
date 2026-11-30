@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-11-29
-;; Last modified: 2026-11-29
+;; Last modified: 2026-11-30
 
 ;;; Commentary:
 
@@ -488,8 +488,7 @@ When called with \\[universal-argument] \\[universal-argument], it prompts also 
                               (minemacs-modules (>= prefix 4) (>= prefix 16))))))
   ;; Save the old MinEmacs hooks to detect when the loaded module requires a hook to be run
   (let ((old-hooks (+all-minemacs-hooks))
-        (old-fns minemacs-build-functions)
-        (+use-package-check-for-disabled t)) ; Respect `minemacs-disabled-packages'
+        (old-fns minemacs-build-functions))
     (mapc #'+load (mapcar (apply-partially #'format "%s%s.el" minemacs-modules-dir) (flatten-list modules)))
     (let ((new-hooks (cl-set-difference (+all-minemacs-hooks) old-hooks))
           (minemacs-build-functions (cl-set-difference minemacs-build-functions old-fns)))
@@ -1251,8 +1250,7 @@ To be used as a predicate generator for `display-buffer-alist'."
 
 (defun minemacs-on-demand-try ()
   "Loop over on-demand modules and load the ones available for the buffer."
-  (let ((+use-package-check-for-disabled t)
-        module-found)
+  (let (module-found)
     (dolist (module-spec minemacs-on-demand-modules-alist)
       (when-let* ((module (car module-spec))
                   (keys (+plist-keys (cdr module-spec))))

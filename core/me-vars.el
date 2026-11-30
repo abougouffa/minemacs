@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-23
+;; Last modified: 2026-11-30
 
 ;;; Commentary:
 
@@ -319,7 +319,8 @@ This allows us to use a specific Clang-format version (like
 \"clang-format-12\"). This command will be used in
 `+editorconfig-guess-style-from-clang-format',
 `reformatter', `apheleia', etc."
-  :group 'minemacs-prog)
+  :group 'minemacs-prog
+  :type 'string)
 
 
 (provide 'me-vars)
