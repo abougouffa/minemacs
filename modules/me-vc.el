@@ -76,7 +76,10 @@
   :demand
   :bind ( :map magit-status-mode-map
           ("_" . magit-gerrit-mode)
-          ("M-_" . magit-gerrit-dispatch)))
+          ("M-_" . magit-gerrit-dispatch))
+  :custom
+  (magit-gerrit-backend 'rest)
+  (magit-gerrit-async-reviews t))
 
 
 ;; Store EIEIO objects using EmacSQL
