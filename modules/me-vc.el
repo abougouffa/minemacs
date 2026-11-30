@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-28
+;; Last modified: 2026-11-30
 
 ;;; Commentary:
 
@@ -59,6 +59,14 @@
   :hook (magit-mode . magit-delta-mode)
   :custom
   (magit-delta-hide-plus-minus-markers nil))
+
+
+;; Magit integration for Google's repo tool
+(use-package magit-repotool
+  :vc (:url "https://github.com/abougouffa/magit-repotool")
+  :after magit
+  :init
+  (magit-repotool-integration-mode 1))
 
 
 ;; Gerrit integration with Magit
@@ -139,11 +147,6 @@
   :ensure t
   :mode ("/\\.\\(docker\\|fd\\|rg\\|ag\\|hg\\)?ignore\\'" . gitignore-mode)
   :mode ("/\\.dumbjump\\'" . gitignore-mode))
-
-
-;; Magit integration for Google's repo tool
-(use-package magit-repotool
-  :vc (:url "https://github.com/abougouffa/magit-repotool"))
 
 
 ;; Jujutsu (jj) integration with Emacs `vc' and `project'
