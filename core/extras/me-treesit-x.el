@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-11
-;; Last modified: 2026-07-16
+;; Last modified: 2026-12-03
 
 ;;; Commentary:
 
@@ -26,6 +26,13 @@
     (typescript-ts-mode . (typescript-ts-mode tsx-ts-mode))
     (go-ts-mode . (go-ts-mode go-work-ts-mode go-mod-ts-mode))))
 
+(defvar +treesit-mode-lang
+  '((emacs-lisp-mode . elisp)
+    (makefile-mode . make)
+    (c++-mode . cpp)
+    (c++-ts-mode . cpp)
+    (dts-mode . devicetree)))
+
 (cl-callf append treesit-language-source-alist
   '((asm                "https://github.com/RubixDev/tree-sitter-asm")
     (bitbake            "https://github.com/tree-sitter-grammars/tree-sitter-bitbake")
@@ -39,6 +46,12 @@
     (make               "https://github.com/tree-sitter-grammars/tree-sitter-make")
     (tcl                "https://github.com/tree-sitter-grammars/tree-sitter-tcl")
     (xml                "https://github.com/tree-sitter-grammars/tree-sitter-xml")))
+
+(cl-callf append treesit-language-display-name-alist
+  '((commonlisp . "CL")
+    (xml . "XML")
+    (tcl . "TCL")
+    (hcl . "HCL")))
 
 (defun +treesit-install-all-grammars (arg)
   "Ensure all grammars in `treesit-language-source-alist' are installed.
@@ -54,11 +67,13 @@ When called with ARG, reinstall all."
           (message "Installing grammar for %s from %s" (car lang-src) (cadr lang-src)))
         (funcall func (car lang-src))))))
 
-(defvar +treesit-mode-lang '((emacs-lisp-mode . elisp) (c++-mode . cpp) (c++-ts-mode . cpp) (dts-mode . devicetree)))
-
 (defun +treesit-get-lang (mode)
-  (or (alist-get mode +treesit-mode-lang)
-      (intern (string-remove-suffix "-ts" (string-remove-suffix "-mode" (symbol-name mode))))))
+  "Get the tree-sitter language symbol for MODE."
+  (let ((parent-mode (nth 1 (derived-mode-all-parents mode))))
+    (or (alist-get mode +treesit-mode-lang)
+        (and (not (memq parent-mode '(prog-mode special-mode text-mode)))
+             (alist-get parent-mode +treesit-mode-lang))
+        (intern (string-remove-suffix "-ts" (string-remove-suffix "-mode" (symbol-name mode)))))))
 
 (defun +treesit-create-parser-in-buffer (&optional buffer)
   "Create a `treesit' grammar in BUFFER even if the mode isn't a ts-mode."
@@ -77,6 +92,20 @@ When called with ARG, reinstall all."
                   (when interact-p (message "Created a %S language parser in %S" lang buffer)))
               (when interact-p (user-error "No installed tree-sitter grammar for mode `%s'" major-mode)))))
       (when interact-p (user-error "Tree-sitter isn't available in this Emacs build")))))
+
+
+(define-minor-mode +treesitify-mode
+  "Force the creation of treesit grammer in non-treesit modes."
+  :lighter " TSfy"
+  :global nil
+  :group 'minemacs-core
+  (if (string-suffix-p "-ts-mode" (symbol-name major-mode))
+      (when (called-interactively-p 'interactive)
+        (user-error "Mode `%S' is already a treesit mode" major-mode))
+    (if +treesitify-mode
+        (unless (treesit-parser-list)
+          (+treesit-create-parser-in-buffer))
+      (mapc #'treesit-parser-delete (treesit-parser-list)))))
 
 
 (provide 'me-treesit-x)
