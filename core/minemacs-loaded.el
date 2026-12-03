@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-29
+;; Last modified: 2026-12-03
 
 ;;; Commentary:
 
@@ -28,7 +28,9 @@
 (provide 'minemacs-loaded)
 
 (let* ((ver-file (expand-file-name "last-emacs-version" minemacs-cache-dir))
-       (curr-ver (format "%s-%d-%s" emacs-version emacs-build-number (substring (or emacs-repository-version "norev") 0 8)))
+       (curr-ver (format "%s-%d-%s" emacs-version emacs-build-number (if-let* ((rev emacs-repository-version))
+                                                                         (substring rev 0 8)
+                                                                       "norev")))
        (prev-ver (and (file-exists-p ver-file)
                       (with-temp-buffer
                         (insert-file-contents ver-file)
