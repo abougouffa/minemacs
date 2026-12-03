@@ -47,11 +47,12 @@
     (tcl                "https://github.com/tree-sitter-grammars/tree-sitter-tcl")
     (xml                "https://github.com/tree-sitter-grammars/tree-sitter-xml")))
 
-(cl-callf append treesit-language-display-name-alist
-  '((commonlisp . "CL")
-    (xml . "XML")
-    (tcl . "TCL")
-    (hcl . "HCL")))
+(when (boundp 'treesit-language-display-name-alist)
+  (cl-callf append treesit-language-display-name-alist
+    '((commonlisp . "CL")
+      (xml . "XML")
+      (tcl . "TCL")
+      (hcl . "HCL"))))
 
 (defun +treesit-install-all-grammars (arg)
   "Ensure all grammars in `treesit-language-source-alist' are installed.
