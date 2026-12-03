@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-03-26
-;; Last modified: 2026-11-22
+;; Last modified: 2026-12-03
 
 ;;; Commentary:
 
@@ -448,6 +448,7 @@
   :mode "/Doxyfile\\'"
   :mode "\\.prop\\'"
   :mode "\\.rc\\'"
+  :mode "\\.env\\'"
   :mode "\\.mailrc\\'"
   :mode "\\.ioc\\'" ; MicroXplorer configuration settings
   :mode "/\\.style.\\yapf\\'")
