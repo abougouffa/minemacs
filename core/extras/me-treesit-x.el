@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-11
-;; Last modified: 2026-12-03
+;; Last modified: 2026-12-04
 
 ;;; Commentary:
 
@@ -86,11 +86,14 @@ When called with ARG, reinstall all."
                   (and interact-p (y-or-n-p (format "Creating parsers for `%S' is blacklisted in `+treesit-create-parser-modes-deny', continue?" major-mode))))
           (with-current-buffer buffer
             (if-let* ((lang (+treesit-get-lang major-mode))
-                      ((treesit-ensure-installed lang)))
-                (when (or (not (treesit-parser-list buffer lang))
-                          (and interact-p (y-or-n-p (format "The %S buffer already have a %S language parser, continue?" buffer lang))))
-                  (treesit-parser-create lang)
-                  (when interact-p (message "Created a %S language parser in %S" lang buffer)))
+                      (treesit-auto-install-grammar 'always)) ; don't ask, install grammar if missing
+                (if (alist-get lang treesit-language-source-alist)
+                    (when (and (treesit-ensure-installed lang)
+                               (or (not (treesit-parser-list buffer lang))
+                                   (and interact-p (y-or-n-p (format "The %S buffer already have a %S language parser, continue?" buffer lang)))))
+                      (treesit-parser-create lang)
+                      (when interact-p (message "Created a %S language parser in %S" lang buffer)))
+                  (when interact-p (message "No grammar recipe for language %S (%S)" lang major-mode)))
               (when interact-p (user-error "No installed tree-sitter grammar for mode `%s'" major-mode)))))
       (when interact-p (user-error "Tree-sitter isn't available in this Emacs build")))))
 
