@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-05-20
-;; Last modified: 2026-11-22
+;; Last modified: 2026-12-07
 
 ;;; Commentary:
 
@@ -1210,11 +1210,12 @@ Prefix ARG nil means write region to FILENAME, replacing contents."
           (t (message "OK.  Not written.")))))
 
 ;;;###autoload
-(defun +clear-frenchy-ponctuations ()
-  "Replace french ponctuations (like unsectable space) by regular ones."
+(defun +asciify-unicode-chars ()
+  "Replace Unicode special chars and ponctuations by ASCII ones."
   (interactive)
   (let ((chars
-         '(("[\u00a0\u200b]" . "") ;; Non-breaking and zero-width spaces
+         '(("[\u00a0\u200b\u2060]" . "") ;; Non-breaking and zero-width spaces
+           ("[\u2011]" . "-") ; Non-breaking hyphen
            ;; Special spaces and quads
            ("[\u2000-\u200A\u202F\u205F\u3000]" . " ")
            ("[‘’‚’]" . "'")
@@ -1230,6 +1231,9 @@ Prefix ARG nil means write region to FILENAME, replacing contents."
                              (cl-incf matches))
                            matches))))
     (message "Replaced %d match%s." matches (if (> matches 1) "es" ""))))
+
+;;;###autoload
+(define-obsolete-function-alias '+clear-frenchy-ponctuations '+asciify-unicode-chars "v16.0.0")
 
 ;; https://emacs.stackexchange.com/a/13549
 ;;;###autoload
