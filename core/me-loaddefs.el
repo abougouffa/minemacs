@@ -94,7 +94,7 @@ Return its plist, or with PROPERTY only that property's value.
 
 ;;; Generated autoloads from me-bootstrap.el
 
-(register-definition-prefixes "me-bootstrap" '("+package-" "+use-package-ensure" "minemacs-"))
+(register-definition-prefixes "me-bootstrap" '("+package-" "+use-package-ensure" "minemacs-packages-"))
 
 
 ;;; Generated autoloads from ../modules/on-demand/me-bpftrace.el
@@ -604,8 +604,6 @@ when a region is selected.
 (fn &optional LEAVE-REGION-MARKED)")
 (autoload '+insert-thing-at-point "me-lib-x"
 "Insert region or symbol in the minibuffer." t)
-(autoload '+kill-region-or-backward-word "me-lib-x"
-"Kill selected region if region is active. Otherwise kill a backward word." t)
 (autoload '+kill-whitespace-or-word "me-lib-x"
 "Kill forward whitespace or word.
 With argument ARG, do this that many times.
@@ -717,8 +715,9 @@ Prefix ARG non-nil means append region to end of file FILENAME.
 Prefix ARG nil means write region to FILENAME, replacing contents.
 
 (fn START END FILENAME ARG)" t)
-(autoload '+clear-frenchy-ponctuations "me-lib-x"
-"Replace french ponctuations (like unsectable space) by regular ones." t)
+(autoload '+asciify-unicode-chars "me-lib-x"
+"Replace Unicode special chars and ponctuations by ASCII ones." t)
+(define-obsolete-function-alias '+clear-frenchy-ponctuations '+asciify-unicode-chars "v16.0.0")
 (autoload '+save-buffer-preserving-modtime "me-lib-x"
 "Call `save-buffer', but keep the visited file's modtime the same." t)
 (autoload '+copy-region-as-paragraph "me-lib-x"
@@ -873,70 +872,78 @@ This command removes new line characters between lines." t)
 (defun projectile-expand-root (name &optional dir) (when (projectile-project-p dir) (expand-file-name name (projectile-project-root dir))))
 (defun projectile-verify-file (file &optional dir) (when-let* ((file (projectile-expand-root file dir))) (file-exists-p file)))
 (defun projectile-project-buffer-p (buffer proj-root) (and (let ((default-directory proj-root)) (member buffer (projectile-project-buffers))) t))
+(autoload '+super-project-current "extras/me-project-x"
+"Return the current super-project instance in DIR.
+
+(fn &optional DIR)")
+(autoload '+super-project-define-commands "extras/me-project-x"
+"Define PACKAGE's COMMANDS for super-project context.
+
+(fn &rest COMMANDS)")
 (autoload '+file-exists-p! "extras/me-project-x"
 "Returns non-nil if the FILES in DIRECTORY all exist.
 
-DIRECTORY is a path; defaults to `default-directory'.
+  DIRECTORY is a path; defaults to `default-directory'.
 
-Returns the last file found to meet the rules set by FILES, which can be
-a single file or nested compound statement of `and' and `or' statements.
+  Returns the last file found to meet the rules set by FILES, which can be
+  a single file or nested compound statement of `and' and `or' statements.
 
 (fn FILES &optional DIRECTORY)" nil t)
 (autoload '+project-file-exists-p! "extras/me-project-x"
 "Checks if FILES exist at the current project's root.
 
-The project's root is determined by `project', starting from
-BASE-DIRECTORY (defaults to `default-directory').
+  The project's root is determined by `project', starting from
+  BASE-DIRECTORY (defaults to `default-directory').
 
-FILES are paths relative to the project root, unless they begin with a
-slash.
+  FILES are paths relative to the project root, unless they begin with a
+  slash.
 
 (fn FILES &optional BASE-DIRECTORY)" nil t)
 (autoload '+def-project-mode! "extras/me-project-x"
 "Define a project minor mode named NAME and where/how it is activated.
 
-DOC provides the documentation.
+  DOC provides the documentation.
 
-Project modes allow you to configure 'sub-modes' for major-modes that
-are specific to a folder, project structure, framework or whatever
-arbitrary context you define. These project modes can have their own
-settings, keymaps, hooks, snippets, etc.
+  Project modes allow you to configure 'sub-modes' for major-modes that
+  are specific to a folder, project structure, framework or whatever
+  arbitrary context you define. These project modes can have their own
+  settings, keymaps, hooks, snippets, etc.
 
-This creates NAME-hook and NAME-map as well.
+  This creates NAME-hook and NAME-map as well.
 
-PLIST may contain any of these properties, which are all checked to see
-if NAME should be activated. If they are *all* true, NAME is activated.
+  PLIST may contain any of these properties, which are all checked to see
+  if NAME should be activated. If they are *all* true, NAME is activated.
 
   :modes MODES -- if buffers are derived from MODES (one or a list of
-    symbols).
+                                                         symbols).
 
   :files FILES -- if project contains FILES; takes a string or a form
-    comprised of nested (and ...) and/or (or ...) forms. Each path is
-    relative to the project root, however, if prefixed with a '.' or
-    '..', it is relative to the current buffer.
+  comprised of nested (and ...) and/or (or ...) forms. Each path is
+  relative to the project root, however, if prefixed with a '.' or
+  '..', it is relative to the current buffer.
 
   :fileless-buffers BOOLEAN -- activate on fileless buffers (mainly,
-    based on `default-directory')
+                                                             based on `default-directory')
 
   :match REGEXP -- if file name matches REGEXP.
 
   :when PREDICATE -- if PREDICATE returns true (can be a form or the
-    symbol of a function).
+                                                    symbol of a function).
 
   :add-hooks HOOKS -- HOOKS is a list of hooks to add this mode's hook.
 
   :on-load FORM -- FORM to run the first time this project mode is
-    enabled.
+  enabled.
 
   :on-enter FORM -- FORM is run each time the mode is activated.
 
   :on-exit FORM -- FORM is run each time the mode is disabled.
 
-Relevant: `minemacs-project-hook'.
+  Relevant: `minemacs-project-hook'.
 
 (fn NAME DOC &key MODES FILES FILELESS-BUFFERS WHEN MATCH ADD-HOOKS ON-LOAD ON-ENTER ON-EXIT)" nil t)
 (function-put '+def-project-mode! 'doc-string-elt 2)
-(register-definition-prefixes "extras/me-project-x" '("+f" "+project-" "minemacs-project-hook"))
+(register-definition-prefixes "extras/me-project-x" '("+f" "+project-" "+super-project-root-markers" "minemacs-project-hook"))
 
 
 ;;; Generated autoloads from ../modules/on-demand/me-protobuf.el
@@ -1069,7 +1076,7 @@ Based on `jinx-mode' if available. Falls back to the built-in
 ;;; Generated autoloads from extras/me-treesit-x.el
 
 (with-eval-after-load 'treesit (require 'me-treesit-x))
-(register-definition-prefixes "extras/me-treesit-x" '("+treesit-"))
+(register-definition-prefixes "extras/me-treesit-x" '("+treesit"))
 
 
 ;;; Generated autoloads from ../modules/on-demand/me-typst.el
@@ -1079,7 +1086,7 @@ Based on `jinx-mode' if available. Falls back to the built-in
 
 ;;; Generated autoloads from me-vars.el
 
-(register-definition-prefixes "me-vars" '("+clang-format-command" "+env-" "+use-package-" "minemacs-"))
+(register-definition-prefixes "me-vars" '("+clang-format-command" "+env-" "minemacs-"))
 
 
 ;;; Generated autoloads from extras/me-vc-x.el
