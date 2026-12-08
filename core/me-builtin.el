@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-03-26
-;; Last modified: 2026-12-03
+;; Last modified: 2026-12-08
 
 ;;; Commentary:
 
@@ -313,7 +313,6 @@
 (use-package project
   :custom
   (project-switch-use-entire-map t) ; Provide all `project-prefix-map' commands when switching projects
-  (project-vc-extra-root-markers '(".projectile.el" ".project.el" ".project" ".repo" "*.csproj" "*.fsproj" "*.vbproj" "*.vcxproj" "*.vdproj" "*.sln" ".code-workspace"))
   (project-vc-ignores '(".ccls-cache/" ".cache/" ".cppcheck-build/")))
 
 (use-package tab-bar

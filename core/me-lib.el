@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-11-29
-;; Last modified: 2026-11-30
+;; Last modified: 2026-12-08
 
 ;;; Commentary:
 
@@ -816,40 +816,6 @@ This function is suitable to add to `find-file-hook' and `dired-file-hook'."
 
 
 ;;; Project tweaks
-
-(defcustom +super-project-root-markers '(".super-project" ".super-project.el" ".workspace" ".repo/" ".code-workspace/")
-  "List of super-project markers."
-  :group 'minemacs-project
-  :type '(repeat string))
-
-(defun +project-try-super (dir)
-  "Find super-project root starting from DIR."
-  (when-let* ((root (cl-some (apply-partially #'locate-dominating-file dir) +super-project-root-markers)))
-    ;; Avoid returing the user's home directory if a marker is found at home
-    (unless (equal (file-name-as-directory (expand-file-name root))
-                   (file-name-as-directory (expand-file-name "~")))
-      (cons 'transient root))))
-
-(defun +super-project-current (&optional dir)
-  "Return the current super-project instance in DIR."
-  (let ((project-find-functions '(+project-try-super)))
-    (project-current nil dir)))
-
-(defun +super-project-define-commands (&rest commands)
-  "Define PACKAGE's COMMANDS for super-project context."
-  (let (form)
-    (dolist (command commands)
-      (let ((new-cmd (intern (format "%s%s-super-project" (if (string-prefix-p "+" (symbol-name command)) "" "+") command))))
-        (push
-         `(defun ,new-cmd (&rest args)
-            ,(format "Call `%s' in a super-project context." command)
-            ,(interactive-form command) ; Use the same interactive form as the original command
-            (if-let* ((project-find-functions '(+project-try-super))
-                      ((project-current)))
-                (apply (function ,command) args)
-              (user-error "It doesn't seem that we are in a super-project")))
-         form)))
-    (eval (macroexp-progn form))))
 
 (defun +project-safe-root (&optional proj)
   "Return the root of PROJ using several backends, don't fail."

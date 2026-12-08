@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-06-26
-;; Last modified: 2026-11-28
+;; Last modified: 2026-12-08
 
 ;;; Commentary:
 
@@ -153,6 +153,69 @@ Can override `project--files-in-directory' for x3.5 faster listing."
  (+defun +project-try-vc--no-adb:around-a (orig-fn dir)
    (unless (equal (file-remote-p dir 'method) "adb")
      (funcall orig-fn dir))))
+
+
+
+;;; Better handling of extra non-VC project markers and super-projects
+
+(defcustom +super-project-root-markers '(".super-project" ".super-project.el" ".workspace" ".repo/" ".code-workspace/")
+  "Files or glob patterns that mark the root of a super-project (a workspace)."
+  :group 'minemacs-project
+  :type '(repeat string))
+
+(defcustom +project-extra-root-markers
+  `(,@+super-project-root-markers
+    ".projectile.el" ".project.el" ".project" "*.csproj" "*.fsproj" "*.vbproj" "*.vcxproj" "*.vdproj" "*.sln")
+  "Files or glob patterns that mark the root of a non-VC project."
+  :type '(repeat string)
+  :group 'project)
+
+(defun +project--marker-p (dir marker)
+  "Non-nil if MARKER (a file name or glob pattern) exists in DIR."
+  (if (string-match-p "[*?[]" marker)
+      (directory-files dir nil (wildcard-to-regexp marker) t 1)
+    (file-exists-p (expand-file-name marker dir))))
+
+(defun +project-try-extra (dir)
+  "Find a project rooted at a DIR containing `+project-extra-root-markers'."
+  (when-let* ((root (locate-dominating-file
+                     dir (lambda (d)
+                           (and (file-directory-p d)
+                                (seq-some (apply-partially #'+project--marker-p d) +project-extra-root-markers))))))
+    (cons '+extra (file-name-as-directory (expand-file-name root)))))
+
+(cl-defmethod project-root ((project (head +extra)))
+  (cdr project))
+
+(cl-defmethod project-ignores ((_project (head +extra)) _dir)
+  (append (cl-call-next-method) project-vc-ignores))
+
+(with-eval-after-load 'project
+  ;; Appended, so it only runs when `project-try-vc' finds nothing
+  (add-hook 'project-find-functions #'+project-try-extra 90))
+
+;;;###autoload
+(defun +super-project-current (&optional dir)
+  "Return the current super-project instance in DIR."
+  (let* ((+project-extra-root-markers +super-project-root-markers)
+         (project-find-functions '(+project-try-extra)))
+    (project-current nil dir)))
+
+;;;###autoload
+(defun +super-project-define-commands (&rest commands)
+  "Define PACKAGE's COMMANDS for super-project context."
+  (let (form)
+    (dolist (command commands)
+      (let ((new-cmd (intern (format "%s%s-super-project" (if (string-prefix-p "+" (symbol-name command)) "" "+") command))))
+        (push
+         `(defun ,new-cmd (&rest args)
+            ,(format "Call `%s' in a super-project context." command)
+            ,(interactive-form command) ; Use the same interactive form as the original command
+            (if (+super-project-current)
+                (apply (function ,command) args)
+              (user-error "It doesn't seem that we are in a super-project")))
+         form)))
+    (eval (macroexp-progn form))))
 
 
 
