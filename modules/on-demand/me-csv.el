@@ -1,10 +1,10 @@
 ;;; me-csv.el --- CSV files -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-12
-;; Last modified: 2025-06-23
+;; Last modified: 2026-12-10
 
 ;;; Commentary:
 
@@ -28,9 +28,10 @@
 (use-package rainbow-csv
   :vc (:url "https://github.com/emacs-vs/rainbow-csv")
   :hook (csv-mode . +rainbow-csv-mode-maybe)
-  :config
+  :init
   (defvar +rainbow-csv-max-file-size (* 10 1024 1024)) ; 10MB
   (defun +rainbow-csv-mode-maybe ()
+    (interactive)
     (when (< (buffer-size) +rainbow-csv-max-file-size)
       (run-with-timer 0.1 nil #'rainbow-csv-mode))))
 
