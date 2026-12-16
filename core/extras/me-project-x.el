@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-06-26
-;; Last modified: 2026-12-08
+;; Last modified: 2026-12-16
 
 ;;; Commentary:
 
@@ -163,9 +163,7 @@ Can override `project--files-in-directory' for x3.5 faster listing."
   :group 'minemacs-project
   :type '(repeat string))
 
-(defcustom +project-extra-root-markers
-  `(,@+super-project-root-markers
-    ".projectile.el" ".project.el" ".project" "*.csproj" "*.fsproj" "*.vbproj" "*.vcxproj" "*.vdproj" "*.sln")
+(defcustom +project-extra-root-markers '(".projectile.el" ".project.el" ".project" "*.csproj" "*.fsproj" "*.vbproj" "*.vcxproj" "*.vdproj" "*.sln")
   "Files or glob patterns that mark the root of a non-VC project."
   :type '(repeat string)
   :group 'project)
@@ -184,21 +182,29 @@ Can override `project--files-in-directory' for x3.5 faster listing."
                                 (seq-some (apply-partially #'+project--marker-p d) +project-extra-root-markers))))))
     (cons '+extra (file-name-as-directory (expand-file-name root)))))
 
-(cl-defmethod project-root ((project (head +extra)))
-  (cdr project))
+(cl-defmethod project-root ((project (head +extra))) (cdr project))
+(cl-defmethod project-ignores ((_project (head +extra)) _dir) (append (cl-call-next-method) project-vc-ignores))
 
-(cl-defmethod project-ignores ((_project (head +extra)) _dir)
-  (append (cl-call-next-method) project-vc-ignores))
+(defun +project-try-super (dir)
+  "Find a project rooted at a DIR containing `+project-extra-root-markers'."
+  (when-let* ((root (locate-dominating-file
+                     dir (lambda (d)
+                           (and (file-directory-p d)
+                                (seq-some (apply-partially #'+project--marker-p d) +super-project-root-markers))))))
+    (cons '+super (file-name-as-directory (expand-file-name root)))))
+
+(cl-defmethod project-root ((project (head +super))) (cdr project))
+(cl-defmethod project-ignores ((_project (head +super)) _dir) (append (cl-call-next-method) project-vc-ignores))
 
 (with-eval-after-load 'project
-  ;; Appended, so it only runs when `project-try-vc' finds nothing
-  (add-hook 'project-find-functions #'+project-try-extra 90))
+  ;; Appended to the end, so it only runs when `project-try-vc' finds nothing
+  (add-hook 'project-find-functions #'+project-try-extra 90)
+  (add-hook 'project-find-functions #'+project-try-super 91))
 
 ;;;###autoload
 (defun +super-project-current (&optional dir)
   "Return the current super-project instance in DIR."
-  (let* ((+project-extra-root-markers +super-project-root-markers)
-         (project-find-functions '(+project-try-extra)))
+  (let ((project-find-functions '(+project-try-super)))
     (project-current nil dir)))
 
 ;;;###autoload
