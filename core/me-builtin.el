@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-03-26
-;; Last modified: 2026-12-08
+;; Last modified: 2026-12-16
 
 ;;; Commentary:
 
@@ -370,6 +370,11 @@
   ;; BUG+TEMP: Editing YAML files in `yaml-ts-mode' cause Emacs to crash, especially when the file contain invalid YAML
   ;; The `dockerfile-ts-mode' is ugly, prefer the regular `dockerfile-mode'
   (treesit-enabled-modes (seq-difference (seq-uniq (mapcar #'cdr treesit-major-mode-remap-alist)) '(yaml-ts-mode dockerfile-ts-mode))))
+
+(use-package markdown-ts-mode-x
+  :when (>= emacs-major-version 31)
+  :demand
+  :after markdown-ts-mode)
 
 (use-package autoinsert
   :custom
