@@ -7,6 +7,18 @@
 
 
 
+;;; Generated autoloads from ../elisp/bisect-packages.el
+
+(autoload 'bisect-packages "../elisp/bisect-packages"
+"Find the package causing a bug, like \"git bisect\".
+Emacs instances are started with your configuration and half of the suspect
+packages disabled, visiting FILE when non-nil. Close each instance after
+checking for the bug, then tell whether it was present.
+
+(fn FILE)" t)
+(register-definition-prefixes "../elisp/bisect-packages" '("bisect-packages-"))
+
+
 ;;; Generated autoloads from ../modules/extras/me-adb.el
 
 (defvar +adb-program "adb")
@@ -883,63 +895,63 @@ This command removes new line characters between lines." t)
 (autoload '+file-exists-p! "extras/me-project-x"
 "Returns non-nil if the FILES in DIRECTORY all exist.
 
-  DIRECTORY is a path; defaults to `default-directory'.
+DIRECTORY is a path; defaults to `default-directory'.
 
-  Returns the last file found to meet the rules set by FILES, which can be
-  a single file or nested compound statement of `and' and `or' statements.
+Returns the last file found to meet the rules set by FILES, which can be
+a single file or nested compound statement of `and' and `or' statements.
 
 (fn FILES &optional DIRECTORY)" nil t)
 (autoload '+project-file-exists-p! "extras/me-project-x"
 "Checks if FILES exist at the current project's root.
 
-  The project's root is determined by `project', starting from
-  BASE-DIRECTORY (defaults to `default-directory').
+The project's root is determined by `project', starting from
+BASE-DIRECTORY (defaults to `default-directory').
 
-  FILES are paths relative to the project root, unless they begin with a
-  slash.
+FILES are paths relative to the project root, unless they begin with a
+slash.
 
 (fn FILES &optional BASE-DIRECTORY)" nil t)
 (autoload '+def-project-mode! "extras/me-project-x"
 "Define a project minor mode named NAME and where/how it is activated.
 
-  DOC provides the documentation.
+DOC provides the documentation.
 
-  Project modes allow you to configure 'sub-modes' for major-modes that
-  are specific to a folder, project structure, framework or whatever
-  arbitrary context you define. These project modes can have their own
-  settings, keymaps, hooks, snippets, etc.
+Project modes allow you to configure 'sub-modes' for major-modes that
+are specific to a folder, project structure, framework or whatever
+arbitrary context you define. These project modes can have their own
+settings, keymaps, hooks, snippets, etc.
 
-  This creates NAME-hook and NAME-map as well.
+This creates NAME-hook and NAME-map as well.
 
-  PLIST may contain any of these properties, which are all checked to see
-  if NAME should be activated. If they are *all* true, NAME is activated.
+PLIST may contain any of these properties, which are all checked to see
+if NAME should be activated. If they are *all* true, NAME is activated.
 
   :modes MODES -- if buffers are derived from MODES (one or a list of
-                                                         symbols).
+    symbols).
 
   :files FILES -- if project contains FILES; takes a string or a form
-  comprised of nested (and ...) and/or (or ...) forms. Each path is
-  relative to the project root, however, if prefixed with a '.' or
-  '..', it is relative to the current buffer.
+    comprised of nested (and ...) and/or (or ...) forms. Each path is
+    relative to the project root, however, if prefixed with a '.' or
+    '..', it is relative to the current buffer.
 
   :fileless-buffers BOOLEAN -- activate on fileless buffers (mainly,
-                                                             based on `default-directory')
+    based on `default-directory')
 
   :match REGEXP -- if file name matches REGEXP.
 
   :when PREDICATE -- if PREDICATE returns true (can be a form or the
-                                                    symbol of a function).
+    symbol of a function).
 
   :add-hooks HOOKS -- HOOKS is a list of hooks to add this mode's hook.
 
   :on-load FORM -- FORM to run the first time this project mode is
-  enabled.
+    enabled.
 
   :on-enter FORM -- FORM is run each time the mode is activated.
 
   :on-exit FORM -- FORM is run each time the mode is disabled.
 
-  Relevant: `minemacs-project-hook'.
+Relevant: `minemacs-project-hook'.
 
 (fn NAME DOC &key MODES FILES FILELESS-BUFFERS WHEN MATCH ADD-HOOKS ON-LOAD ON-ENTER ON-EXIT)" nil t)
 (function-put '+def-project-mode! 'doc-string-elt 2)
