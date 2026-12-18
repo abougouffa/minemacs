@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-30
+;; Last modified: 2026-12-18
 
 ;;; Commentary:
 
@@ -153,7 +153,7 @@ used (all small case, or title case):
                (mapcar (apply-partially #'string-replace "_" "-")
                        (mapcar (apply-partially #'concat "feat/") (mapcar #'downcase (split-string system-configuration-features)))))))
 
-(defcustom minemacs-theme 'doom-one-light
+(defcustom minemacs-theme 'modus-modern-one-light
   "The theme of MinEmacs."
   :group 'minemacs-ui
   :type 'symbol)

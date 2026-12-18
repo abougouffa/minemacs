@@ -23,19 +23,6 @@
   (setcdr (assoc "m" nerd-icons-extension-icon-alist) '(nerd-icons-devicon "nf-dev-matlab" :face nerd-icons-orange)))
 
 
-;; A megapack of themes for Emacs
-(use-package doom-themes
-  :ensure t
-  :config
-  (with-eval-after-load 'org
-    (doom-themes-org-config))
-  ;; Enable blinking modeline on errors (`visible-bell')
-  (+with-delayed! (doom-themes-visual-bell-config))
-
-  ;; BUG: Fix face-inheritance cycle doomemacs/themes#875
-  (setcdr (assoc 'gnus-group-news-low-empty doom-themes-base-faces) '(:inherit 'gnus-group-mail-1-empty :weight 'normal)))
-
-
 ;; Modern modus-based themes with color pallets from Doom and Nano themes
 (use-package modus-modern-themes
   :vc (:url "https://github.com/abougouffa/modus-modern-themes"))
