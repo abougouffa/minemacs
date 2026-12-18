@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-20
-;; Last modified: 2026-11-12
+;; Last modified: 2026-12-18
 
 ;;; Commentary:
 
@@ -34,6 +34,11 @@
 
   ;; BUG: Fix face-inheritance cycle doomemacs/themes#875
   (setcdr (assoc 'gnus-group-news-low-empty doom-themes-base-faces) '(:inherit 'gnus-group-mail-1-empty :weight 'normal)))
+
+
+;; Modern modus-based themes with color pallets from Doom and Nano themes
+(use-package modus-modern-themes
+  :vc (:url "https://github.com/abougouffa/modus-modern-themes"))
 
 
 ;; Vim-like tab bar
