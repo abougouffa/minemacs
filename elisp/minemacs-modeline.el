@@ -283,7 +283,7 @@ TYPE is usually keyword `:error', `:warning' or `:note'."
 
 ;;; Eglot
 
-(setopt eglot-menu-string (+nerd-icons-icon "nf-fa-rocket"))
+(setopt eglot-menu-string (concat (+nerd-icons-icon "nf-oct-rocket") " "))
 (with-eval-after-load 'eglot
   (when-let* ((sect (assq 'eglot--managed-mode mode-line-misc-info)))
     ;; The same as in eglot.el, just we change the ":" to " " and we remove the brackets
