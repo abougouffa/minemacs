@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-06-26
-;; Last modified: 2026-12-17
+;; Last modified: 2026-12-22
 
 ;;; Commentary:
 
@@ -174,32 +174,22 @@ Can override `project--files-in-directory' for x3.5 faster listing."
       (directory-files dir nil (wildcard-to-regexp marker) t 1)
     (file-exists-p (expand-file-name marker dir))))
 
+(defun +project--root-for-markers (dir markers)
+  (locate-dominating-file
+   dir (lambda (d) (and (file-directory-p d) (seq-some (apply-partially #'+project--marker-p d) markers)))))
+
 (defun +project-try-extra (dir)
   "Find a project rooted at a DIR containing `+project-extra-root-markers'."
-  (when-let* ((root (locate-dominating-file
-                     dir (lambda (d)
-                           (and (file-directory-p d)
-                                (seq-some (apply-partially #'+project--marker-p d) +project-extra-root-markers))))))
+  (when-let* ((root (+project--root-for-markers dir +project-extra-root-markers)))
     (cons '+extra (file-name-as-directory (expand-file-name root)))))
 
 (cl-defmethod project-root ((project (head +extra))) (cdr project))
 (cl-defmethod project-ignores ((_project (head +extra)) _dir) (append (cl-call-next-method) project-vc-ignores))
 
-(defun +project-try-super-pure (dir)
-  "Find a project rooted at a DIR containing `+project-extra-root-markers'."
-  (when-let* ((root (locate-dominating-file
-                     dir (lambda (d)
-                           (and (file-directory-p d)
-                                (seq-some (apply-partially #'+project--marker-p d) +super-project-root-markers))))))
-    (cons '+super (file-name-as-directory (expand-file-name root)))))
-
 (defun +project-try-super (dir)
-  "Find a project rooted at a DIR containing `+project-extra-root-markers'."
-  (let ((root (and-let* ((prj (+project-try-super-pure dir))) (project-root prj)))
-        (root-vc (and-let* ((prj (project-try-vc dir))) (project-root prj))))
-    (when (and root (or (not root-vc)
-                        (string-equal (expand-file-name root) (expand-file-name root-vc))))
-      (cons '+super (file-name-as-directory (expand-file-name root))))))
+  "Find a project rooted at a DIR containing `+super-project-root-markers'."
+  (when-let* ((root (+project--root-for-markers dir +super-project-root-markers)))
+    (cons '+super (file-name-as-directory (expand-file-name root)))))
 
 (cl-defmethod project-root ((project (head +super))) (cdr project))
 (cl-defmethod project-ignores ((_project (head +super)) _dir) (append (cl-call-next-method) project-vc-ignores))
@@ -207,12 +197,12 @@ Can override `project--files-in-directory' for x3.5 faster listing."
 (with-eval-after-load 'project
   ;; Appended to the end, so it only runs when `project-try-vc' finds nothing
   (add-hook 'project-find-functions #'+project-try-extra 90)
-  (add-hook 'project-find-functions #'+project-try-super -50))
+  (add-hook 'project-find-functions #'+project-try-super 95))
 
 ;;;###autoload
 (defun +super-project-current (&optional dir)
   "Return the current super-project instance in DIR."
-  (let ((project-find-functions '(+project-try-super-pure)))
+  (let ((project-find-functions '(+project-try-super)))
     (project-current nil dir)))
 
 ;;;###autoload
