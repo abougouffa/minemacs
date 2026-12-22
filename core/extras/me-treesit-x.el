@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-11
-;; Last modified: 2026-12-04
+;; Last modified: 2026-12-22
 
 ;;; Commentary:
 
@@ -36,6 +36,7 @@
 (cl-callf append treesit-language-source-alist
   '((asm                "https://github.com/RubixDev/tree-sitter-asm")
     (bitbake            "https://github.com/tree-sitter-grammars/tree-sitter-bitbake")
+    (bpftrace           "https://github.com/sgruszka/tree-sitter-bpftrace")
     (clojure            "https://github.com/sogaiu/tree-sitter-clojure")
     (commonlisp         "https://github.com/tree-sitter-grammars/tree-sitter-commonlisp")
     (elisp              "https://github.com/Wilfred/tree-sitter-elisp")
