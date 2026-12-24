@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-03-26
-;; Last modified: 2026-12-16
+;; Last modified: 2026-12-24
 
 ;;; Commentary:
 
@@ -230,6 +230,15 @@
 
   (+advice-add '(copy-file rename-file) :before #'+create-non-existent-directory)
   (add-hook 'find-file-not-found-functions #'+create-non-existent-directory 80))
+
+(use-package neomacs-effects
+  :when (featurep 'neomacs)
+  :config
+  (setopt neomacs-cursor-motion-speed 5.0
+          neomacs-cursor-motion-style 'neovide
+          neomacs-cursor-motion-trail-size 0.01
+          neomacs-window-animations-slowdown 0.3
+          neomacs-child-frame-animations-slowdown 0.7))
 
 (use-package transient
   :ensure t) ; Magit depends on the fresh version (installed even if built-in)
