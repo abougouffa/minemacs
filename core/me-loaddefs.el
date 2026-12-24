@@ -832,11 +832,6 @@ This command removes new line characters between lines." t)
 (minemacs-register-on-demand-module 'me-opencl :auto-mode '(("\\.\\(?:clc?\\|opencl\\)'" . opencl-c-mode)))
 
 
-;;; Generated autoloads from ../modules/on-demand/me-opengl.el
-
-(minemacs-register-on-demand-module 'me-opengl :auto-mode `((,(rx "." (or "vert" "frag" "geom" "tesc" "tese" "mesh" "task" "comp" "rgen" "rint" "rchit" "rahit" "rcall" "rmiss" "glsl") eol) . glsl-mode)))
-
-
 ;;; Generated autoloads from ../modules/on-demand/me-openscad.el
 
 (minemacs-register-on-demand-module 'me-openscad :auto-mode '(("\\.scad\\'" . scad-mode)))
@@ -1028,6 +1023,11 @@ root.
 ;;; Generated autoloads from ../modules/on-demand/me-selinux-policy.el
 
 (minemacs-register-on-demand-module 'me-selinux-policy :auto-mode '(("\\.te\\'" . selinuxpolicy-mode)))
+
+
+;;; Generated autoloads from ../modules/on-demand/me-shaders.el
+
+(minemacs-register-on-demand-module 'me-shaders :auto-mode `((,(rx "." (or "vert" "frag" "geom" "tesc" "tese" "mesh" "task" "comp" "rgen" "rint" "rchit" "rahit" "rcall" "rmiss" "glsl") eol) . glsl-mode) ("\\.wgsl\\'" . wgsl-mode)))
 
 
 ;;; Generated autoloads from extras/me-smerge-x.el
