@@ -2,6 +2,47 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v16.1.0](https://github.com/abougouffa/minemacs/compare/a8eab900d11bd5d018fd13c8629144d12487b203..v16.1.0) - 2026-12-26
+#### Tweaks
+- (**builtin**) use `conf-mode` for `*.env` files - ([6e83a23](https://github.com/abougouffa/minemacs/commit/6e83a2332c07cc04069040b62db66554cf290c90)) - [@abougouffa](https://github.com/abougouffa)
+- (**magit-gerrit**) use the REST backend, and query asynchronously - ([d64c7ef](https://github.com/abougouffa/minemacs/commit/d64c7ef9388e040264fd1359c5e84718615ff725)) - [@abougouffa](https://github.com/abougouffa)
+- (**magit-repotool**) enable the integration with Magit - ([27df6fd](https://github.com/abougouffa/minemacs/commit/27df6fde3e0d5f0fe8f7bb62236851db265a11b0)) - [@abougouffa](https://github.com/abougouffa)
+- (**on-demand**) rename `me-opengl` to `me-shaders` and add support for WSGL - ([5ddf293](https://github.com/abougouffa/minemacs/commit/5ddf29316f195f594eeefdc28be070edbe773a59)) - [@abougouffa](https://github.com/abougouffa)
+- (**on-demand/me-opengl**) add the GLSL grammar - ([108fe48](https://github.com/abougouffa/minemacs/commit/108fe48d50f8a028b52526e5cbbe4d923edb6435)) - [@abougouffa](https://github.com/abougouffa)
+- (**project-x**) make super-projects precede VC-projects - ([004ac47](https://github.com/abougouffa/minemacs/commit/004ac4709564232b9853b64c5530f2df9ea993eb)) - [@abougouffa](https://github.com/abougouffa)
+- (**project-x**) refactor extra/super marker-based projects - ([4ba4813](https://github.com/abougouffa/minemacs/commit/4ba4813069fabbfc1ee0793fbde122c80b25f68a)) - [@abougouffa](https://github.com/abougouffa)
+- (**treesit-x**) add grammar for `bpftrace` - ([561bf41](https://github.com/abougouffa/minemacs/commit/561bf41f15f46ed7c443c96658d81416a4a3d9ef)) - [@abougouffa](https://github.com/abougouffa)
+- (**treesit-x**) better handling of treesit parsers in non-treesit buffers - ([4c2c33a](https://github.com/abougouffa/minemacs/commit/4c2c33a1dd640e7f03f54901b8759b8990671a4e)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([c318197](https://github.com/abougouffa/minemacs/commit/c318197b0dc61f0f5d3795ef15534a49743158fd)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([f248aa1](https://github.com/abougouffa/minemacs/commit/f248aa103855e7f7428aa2a0e711724a18ea4741)) - [@abougouffa](https://github.com/abougouffa)
+- regenerate loaddefs - ([37d63d7](https://github.com/abougouffa/minemacs/commit/37d63d7caeb14de0f174a0ee7cb7f663b917c4e7)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([8649bd5](https://github.com/abougouffa/minemacs/commit/8649bd56dc0df0c686cb43fcf675db5a4b397c3b)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([173ec05](https://github.com/abougouffa/minemacs/commit/173ec05eca2d2aac369d1bdcccff78d2f6cf9239)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([29ffcb3](https://github.com/abougouffa/minemacs/commit/29ffcb3f587cb832b1091f8a70907a8bb07a21ba)) - [@abougouffa](https://github.com/abougouffa)
+- regenerate loaddefs - ([3f4eb89](https://github.com/abougouffa/minemacs/commit/3f4eb89733174336805b9bb6f189fd4283b720fb)) - [@abougouffa](https://github.com/abougouffa)
+- load builtin `markdown-ts-mode-x` - ([b0d1203](https://github.com/abougouffa/minemacs/commit/b0d12036e91203be2bc02e85ee313282a26fd49f)) - [@abougouffa](https://github.com/abougouffa)
+- regenerate loaddefs - ([3e8a1de](https://github.com/abougouffa/minemacs/commit/3e8a1de4e8422d100ffbb3f8da213445fe62d30e)) - [@abougouffa](https://github.com/abougouffa)
+- handle additional Unicode specials in `+asciify-unicode-chars` - ([71078d9](https://github.com/abougouffa/minemacs/commit/71078d99def9ede45bf973e29b4c726f283cec4a)) - [@abougouffa](https://github.com/abougouffa)
+- bump packages versions - ([a8eab90](https://github.com/abougouffa/minemacs/commit/a8eab900d11bd5d018fd13c8629144d12487b203)) - [@abougouffa](https://github.com/abougouffa)
+#### Features
+- (**experimental**) make unused `lspce` obsolete - ([4eec339](https://github.com/abougouffa/minemacs/commit/4eec339f84a0f365bce042d78ed4bb7b408ad490)) - [@abougouffa](https://github.com/abougouffa)
+- (**ui**) make `doom-themes` obsolete - ([118bdbc](https://github.com/abougouffa/minemacs/commit/118bdbc08af8c2960f54f214aaeffb3a3ad6c2c8)) - [@abougouffa](https://github.com/abougouffa)
+- (**ui**) add my new `modus-modern-themes` - ([1d8937d](https://github.com/abougouffa/minemacs/commit/1d8937d8a6343c39a3ed688f9c97c40c123bbefc)) - [@abougouffa](https://github.com/abougouffa)
+- initial tweaks for Neomacs - ([9026a5a](https://github.com/abougouffa/minemacs/commit/9026a5abe44b4c9304ec90747687c67d60f4c152)) - [@abougouffa](https://github.com/abougouffa)
+- add `bisect-packages` - ([6efcaad](https://github.com/abougouffa/minemacs/commit/6efcaadfae8c4759e3cb72cbd1d8a00b4ba06384)) - [@abougouffa](https://github.com/abougouffa)
+#### Bug Fixes
+- (**minemacs-modeline**) replace a buggy rocket icon - ([5cf0299](https://github.com/abougouffa/minemacs/commit/5cf0299871483d1ef64147ee6097e80bfab04ffa)) - [@abougouffa](https://github.com/abougouffa)
+- (**on-demand/csv**) fix the size-dependent `rainbow-csv` usage - ([cf21027](https://github.com/abougouffa/minemacs/commit/cf21027ad35d2d0ce4edf7560a413f9356847163)) - [@abougouffa](https://github.com/abougouffa)
+- (**project-x**) simplify the extra/super-project detection - ([9058bb3](https://github.com/abougouffa/minemacs/commit/9058bb3ba18792ba770d3966e59cfbdfddc41f69)) - [@abougouffa](https://github.com/abougouffa)
+- (**project-x**) better handling of non-VC markers and super projects - ([eaa82bd](https://github.com/abougouffa/minemacs/commit/eaa82bdc82d5b23465eccbc6416d0130b65212b3)) - [@abougouffa](https://github.com/abougouffa)
+- (**treesit-x**) correctly handle the case of languages with missing recipes - ([c078c32](https://github.com/abougouffa/minemacs/commit/c078c32233e2b8b6bd6a1be50fe524c2e1f201d0)) - [@abougouffa](https://github.com/abougouffa)
+- (**treesit-x**) fix an error on Emacs 30 - ([ad37390](https://github.com/abougouffa/minemacs/commit/ad3739065491f454bce971739939c8e0702f1a05)) - [@abougouffa](https://github.com/abougouffa)
+- fix the revision issue, again - ([65aa70a](https://github.com/abougouffa/minemacs/commit/65aa70a2f187f7e1502fdec4ff8801bef3909b41)) - [@abougouffa](https://github.com/abougouffa)
+#### Refactoring
+- fix some linter warnings - ([5302dcc](https://github.com/abougouffa/minemacs/commit/5302dccc3b115f8787dc13debf5f7c18ae96296d)) - [@abougouffa](https://github.com/abougouffa)
+
+- - -
+
 ## [v16.0.0](https://github.com/abougouffa/minemacs/compare/0820da7355ff84c7645f77586727817e6853fb7f..v16.0.0) - 2026-11-29
 #### Tweaks
 - (**on-demand/plantuml**) update the PlantUML jar - ([f792b07](https://github.com/abougouffa/minemacs/commit/f792b07769b16dd10975cdfeaf0f0ecbc4154d45)) - [@abougouffa](https://github.com/abougouffa)
