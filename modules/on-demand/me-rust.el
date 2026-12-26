@@ -1,10 +1,10 @@
 ;;; me-rust.el --- Rust language -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-12
-;; Last modified: 2025-09-04
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -20,7 +20,7 @@
 (use-package rust-mode
   :ensure t
   :custom
-  (rust-mode-treesitter-derive (featurep 'feat/tree-sitter)))
+  (rust-mode-treesitter-derive (minemacs-feature-p 'feat/tree-sitter)))
 
 
 ;; Rust development environment

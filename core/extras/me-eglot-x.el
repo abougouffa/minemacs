@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-06-25
-;; Last modified: 2026-05-12
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -77,11 +77,11 @@ When PRE is non-nil, allow downloading the latest prerelease."
   (interactive "P")
   (when-let* ((tarball (+github-download-release
                         "ltex-plus/ltex-ls-plus"
-                        (concat "-" (cond ((featurep 'os/linux) "linux")
-                                          ((featurep 'os/mac) "mac")
-                                          ((featurep 'os/win) "windows"))
-                                "-" (cond ((featurep 'arch/x86_64) "x64")
-                                          ((featurep 'arch/aarch64) "aarch64")))
+                        (concat "-" (cond ((minemacs-feature-p 'os/linux) "linux")
+                                          ((minemacs-feature-p 'os/mac) "mac")
+                                          ((minemacs-feature-p 'os/win) "windows"))
+                                "-" (cond ((minemacs-feature-p 'arch/x86_64) "x64")
+                                          ((minemacs-feature-p 'arch/aarch64) "aarch64")))
                         nil :prerelease pre)))
     (when (file-directory-p eglot-ltex-ls-path) (delete-directory eglot-ltex-ls-path t))
     (mkdir eglot-ltex-ls-path)

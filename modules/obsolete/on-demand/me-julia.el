@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-10
-;; Last modified: 2026-11-21
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -26,7 +26,7 @@
 ;; Major mode for Julia source code using Tree-sitter
 (use-package julia-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :interpreter "julia"
   :config
   (add-to-list 'treesit-language-source-alist '(julia "https://github.com/tree-sitter/tree-sitter-julia"))

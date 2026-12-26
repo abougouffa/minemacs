@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-13
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -14,7 +14,7 @@
 ;; Just-in-time spell checker based on the Enchanted library
 (use-package jinx
   :ensure t
-  :when (featurep 'feat/modules)
+  :when (minemacs-feature-p 'feat/modules)
   :autoload jinx--load-module
   :hook (text-mode . +spellcheck-mode)
   :init

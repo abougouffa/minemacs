@@ -1,10 +1,10 @@
 ;;; me-fpga.el --- FPGA modes (Verilog and VHDL) -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-10
-;; Last modified: 2025-04-30
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -20,13 +20,13 @@
 ;; VHDL Tree-sitter major mode
 (use-package vhdl-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter))
+  :when (minemacs-feature-p 'feat/tree-sitter))
 
 
 ;; Verilog Tree-sitter major mode
 (use-package verilog-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter))
+  :when (minemacs-feature-p 'feat/tree-sitter))
 
 
 (provide 'on-demand/me-fpga)

@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-20
-;; Last modified: 2026-12-18
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -73,7 +73,6 @@
 ;; Display typographical ligatures in major modes
 (use-package ligature
   :ensure t
-  :when (and (featurep 'feat/harfbuzz) (featurep 'feat/cairo) (version<= "1.16.0" cairo-version-string))
   :hook
   (prog-mode . ligature-mode)
   (minemacs-after-setup-fonts . ligature-generate-ligatures)

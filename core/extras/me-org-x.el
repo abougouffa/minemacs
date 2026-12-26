@@ -1,10 +1,10 @@
 ;;; me-org-x.el --- Extra tweaks Org mode -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-11
-;; Last modified: 2026-05-27
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -305,7 +305,7 @@ Example: \"#+TITLE\" -> \"#+title\"
   (with-eval-after-load 'org-src
     (add-to-list 'org-src-block-faces '("latex" (:inherit default :extend t))))
 
-  (when (and (featurep 'feat/rsvg) (executable-find "dvisvgm"))
+  (when (executable-find "dvisvgm")
     (setopt org-preview-latex-default-process 'dvisvgm))
 
   (setopt org-format-latex-options (plist-put org-format-latex-options :background "Transparent")))

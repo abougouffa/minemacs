@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-17
-;; Last modified: 2026-07-31
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -58,7 +58,6 @@
 ;; Emacs viewer for DevDocs, offline documentation for programming languages and libraries
 (use-package devdocs
   :ensure t
-  :when (featurep 'feat/libxml2)
   :hook (minemacs-build-functions . devdocs-update-all))
 
 

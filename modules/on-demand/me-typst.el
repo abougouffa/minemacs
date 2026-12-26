@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-05-13
-;; Last modified: 2026-11-20
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -18,7 +18,7 @@
 ;; Typst tree sitter major mode for Emacs
 (use-package typst-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(typst "https://github.com/uben0/tree-sitter-typst"))
   (treesit-ensure-installed 'typst)

@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-17
-;; Last modified: 2026-11-21
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -221,7 +221,8 @@ In some dirty files, there is a mix of spaces and tabs. This uses
 ;; Structured editing and navigation in Emacs with Tree-Sitter
 (use-package combobulate-setup
   :vc (combobulate :url "https://github.com/mickeynp/combobulate")
-  :when (and (not (featurep 'os/win)) (featurep 'feat/tree-sitter)) ; TEMP: disable on Windows
+  :when (and (minemacs-feature-p 'feat/tree-sitter)
+             (not (minemacs-feature-p 'os/win))) ; TEMP: disable on Windows
   :preface
   ;; TEMP+FIX: The "combobulate.el" contains a lot of autoloads that prevent lazy
   ;; loading, so we don't generate autoloads for it (`package-vc' clones without
@@ -287,7 +288,7 @@ In some dirty files, there is a mix of spaces and tabs. This uses
 ;; Your friendly neighborhood expand-region clone
 (use-package expreg
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :bind (("C-M-SPC" . expreg-expand) ; orig. `mark-sexp'
          ("S-C-M-SPC" . expreg-contract)))
 

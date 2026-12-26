@@ -1,10 +1,10 @@
 ;;; me-nix.el --- Nix support -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-10
-;; Last modified: 2025-07-28
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -24,7 +24,7 @@
 ;; Tree-sitter based major mode for editing Nix files
 (use-package nix-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :mode "\\.nix\\'"
   :config
   (add-to-list 'treesit-language-source-alist '(nix "https://github.com/nix-community/tree-sitter-nix"))

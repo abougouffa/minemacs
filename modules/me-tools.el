@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-25
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -58,7 +58,7 @@ When in a project, toggle `eat-project', else, toggle `eat'."
   (minemacs-lazy . ghostel-compile-global-mode)
   (minemacs-lazy . ghostel-comint-global-mode)
   :custom
-  (ghostel-module-auto-install (if (or (featurep 'arch/x86_64) (featurep 'arch/aarch64)) 'download 'compile))
+  (ghostel-module-auto-install (if (or (minemacs-feature-p 'arch/x86_64) (minemacs-feature-p 'arch/aarch64)) 'download 'compile))
   :init
   (+def-dedicated-tab! ghostel :exit-hook ghostel-exit-functions)
   (+super-project-define-commands 'ghostel-project)
@@ -100,7 +100,7 @@ When in a project, toggle `ghostel-project', else, toggle `ghostel'."
 ;; Launch system applications from Emacs
 (use-package xdg-launcher
   :vc (:url "https://github.com/emacs-exwm/xdg-launcher")
-  :when (or (featurep 'os/linux) (featurep 'os/bsd))
+  :when (or (minemacs-feature-p 'os/linux) (minemacs-feature-p 'os/bsd))
   :bind (:map minemacs-open-thing-map ("a" . xdg-launcher-run-app))
   :config
   (when (featurep 'eat)

@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2026-02-02
-;; Last modified: 2026-12-24
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -25,7 +25,7 @@
 (use-package glsl-ts-mode
   :ensure glsl-mode
   :mode (rx "." (or "vert" "frag" "geom" "tesc" "tese" "mesh" "task" "comp" "rgen" "rint" "rchit" "rahit" "rcall" "rmiss" "glsl") eol)
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(glsl "https://github.com/tree-sitter-grammars/tree-sitter-glsl"))
   (treesit-ensure-installed 'glsl))
@@ -39,7 +39,7 @@
 ;; WebGPU Shading Language (WGSL), Tree-sitter based
 (use-package wgsl-ts-mode
   :vc (:url "https://github.com/acowley/wgsl-ts-mode")
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(wgsl "https://github.com/szebniok/tree-sitter-wgsl"))
   (treesit-ensure-installed 'wgsl))

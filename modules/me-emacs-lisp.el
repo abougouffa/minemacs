@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-07-31
-;; Last modified: 2026-05-31
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -23,10 +23,10 @@
 ;; Simplifying how you write Lisp
 (use-package parinfer-rust-mode
   :ensure t
-  :when (featurep 'feat/modules)
+  :when (minemacs-feature-p 'feat/modules)
   :autoload +parinfer-rust-mode-maybe
   :custom
-  (parinfer-rust-auto-download (featurep 'arch/x86_64))
+  (parinfer-rust-auto-download (minemacs-feature-p 'arch/x86_64))
   :hook ((lisp-mode emacs-lisp-mode clojure-mode scheme-mode racket-mode hy-mode janet-mode) . +parinfer-rust-mode-maybe)
   :config
   (cl-callf2 remq 'electric-pair-mode parinfer-rust-troublesome-modes) ; `electric-pair-mode' looks fine!

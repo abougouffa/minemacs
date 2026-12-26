@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-12
-;; Last modified: 2026-02-21
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -27,7 +27,7 @@
 ;; Parser-aided YAML editing features
 (use-package yaml-pro
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :hook
   (yaml-mode . yaml-pro-mode)
   (yaml-ts-mode . yaml-pro-ts-mode)

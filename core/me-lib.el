@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-11-29
-;; Last modified: 2026-12-08
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -180,6 +180,10 @@ The messages are still printed to *Messages* buffer."
             (load-theme 'modus-operandi t)))))))
   ;; Run hooks
   (run-hooks 'minemacs-after-load-theme-hook))
+
+(defun minemacs-feature-p (&rest features)
+  "Return non-nil when all FEATURES are available."
+  (all (lambda (feature) (memq feature minemacs-features)) features))
 
 (defmacro +defun (name arglist &rest body)
   "Like `defun', but returns the function NAME."
@@ -584,7 +588,7 @@ Emacs-specific early exit in \".bashrc\"."
 (defun +env-save ()
   "Load environment variables from shell and save them to `+env-file'."
   (interactive)
-  (unless (featurep 'os/win)
+  (unless (minemacs-feature-p 'os/win)
     (with-temp-buffer
       (insert ";; -*- mode: emacs-lisp; lexical-binding: t; no-byte-compile: t; no-native-compile: t; -*-\n\n"
               ";; This file is generated automatically via `+env-save'.\n\n")
@@ -616,7 +620,7 @@ Emacs-specific early exit in \".bashrc\"."
 (defun +env-load ()
   "Load environment variables from `+env-file'."
   (interactive)
-  (unless (featurep 'os/win)
+  (unless (minemacs-feature-p 'os/win)
     (unless (file-exists-p +env-file) (+env-save))
     (+load +env-file)))
 

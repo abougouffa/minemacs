@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-10
-;; Last modified: 2026-07-16
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -23,7 +23,7 @@
 ;; Tree-sitter based GraphQL mode
 (use-package graphql-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(graphql "https://github.com/bkegley/tree-sitter-graphql"))
   (treesit-ensure-installed 'graphql))

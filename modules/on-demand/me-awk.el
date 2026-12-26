@@ -1,10 +1,10 @@
 ;;; me-awk.el --- More AWK stuff -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-10
-;; Last modified: 2025-07-28
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -19,7 +19,7 @@
 ;; Major mode for AWK using Tree-sitter
 (use-package awk-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(awk "https://github.com/Beaglefoot/tree-sitter-awk"))
   (treesit-ensure-installed 'awk))

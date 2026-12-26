@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-11
-;; Last modified: 2026-07-16
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -26,7 +26,7 @@
 ;; Tree-sitter based major mode for editing QT Declarative (QML) code
 (use-package qml-ts-mode
   :vc (:url "https://github.com/xhcoding/qml-ts-mode")
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(qmljs "https://github.com/yuja/tree-sitter-qmljs"))
   (treesit-ensure-installed 'dart))

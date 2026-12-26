@@ -1,10 +1,10 @@
 ;;; me-swift.el --- Swift language -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-23
-;; Last modified: 2025-07-28
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -23,7 +23,7 @@
 ;; Major mode for Swift based on Tree-sitter
 (use-package swift-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(swift "https://github.com/alex-pinkus/tree-sitter-swift"))
   (treesit-ensure-installed 'swift))

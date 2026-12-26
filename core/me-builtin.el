@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-03-26
-;; Last modified: 2026-12-24
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -116,7 +116,7 @@
   (set-language-environment "UTF-8")
   (set-locale-environment "en_US.UTF-8")
   ;; Use UTF-16-LE in Windows, see: https://rufflewind.com/2014-07-20/pasting-unicode-in-emacs-on-windows
-  (set-selection-coding-system (if (featurep 'os/win) 'utf-16-le 'utf-8))
+  (set-selection-coding-system (if (minemacs-feature-p 'os/win) 'utf-16-le 'utf-8))
   :config
   ;; Unbind some annoying commands
   (keymap-global-unset "C-z" 'remove) ; `suspend-frame'
@@ -365,7 +365,7 @@
   (bibtex-text-indentation 20))
 
 (use-package treesit
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :hook (treesit--explorer-tree-mode . show-paren-local-mode)
   :mode ((rx (or (and (any "/\\") (or "Dockerfile" "Containerfile" "Podmanfile")
                       (or (? (any ".-") (* nonl))))
@@ -428,13 +428,13 @@
   :mode ("\\.[Cc]\\([Cc]\\|[PpXx+]\\{2\\}\\)\\.[Gg][Ee][Nn]\\'" . c-or-c++-mode))
 
 (use-package c-ts-mode
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :custom
   (c-ts-mode-indent-style 'k&r)
   (c-ts-mode-enable-doxygen t))
 
 (use-package java-ts-mode
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :custom
   (java-ts-mode-enable-doxygen t))
 

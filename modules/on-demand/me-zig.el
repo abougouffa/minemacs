@@ -1,10 +1,10 @@
 ;;; me-zig.el --- Zig language -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2022-2025  Abdelhak Bougouffa
+;; Copyright (C) 2022-2026  Abdelhak Bougouffa
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2024-08-11
-;; Last modified: 2025-07-28
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -23,7 +23,7 @@
 ;; Tree-sitter based major mode for the Zig programming language
 (use-package zig-ts-mode
   :ensure t
-  :when (featurep 'feat/tree-sitter)
+  :when (minemacs-feature-p 'feat/tree-sitter)
   :config
   (add-to-list 'treesit-language-source-alist '(zig "https://github.com/GrayJack/tree-sitter-zig"))
   (treesit-ensure-installed 'zig))

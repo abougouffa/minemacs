@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-17
-;; Last modified: 2026-11-23
+;; Last modified: 2026-12-26
 
 ;;; Commentary:
 
@@ -191,7 +191,7 @@
   (mu4e-alert-email-notification-types '(subjects))
   :init
   (defcustom +mu4e-alert-bell-command
-    (when (and (or (featurep 'os/linux) (featurep 'os/bsd)) (executable-find "paplay"))
+    (when (and (or (minemacs-feature-p 'os/linux) (minemacs-feature-p 'os/bsd)) (executable-find "paplay"))
       '("paplay" . "/usr/share/sounds/freedesktop/stereo/message.oga"))
     "A cons list of the command and arguments to play the notification bell."
     :group 'minemacs-mu4e
