@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-09-17
-;; Last modified: 2026-11-23
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -34,8 +34,8 @@
 (setq
  ;; Only activate the declared packages (see `+package-ensure' in "me-bootstrap.el")
  package-enable-at-startup nil
- ;; Install packages in MinEmacs' local directory
- package-user-dir (concat minemacs-local-dir "elpa/")
+ ;; Install packages in MinEmacs' local directory. Neo Emacs byte-code can crash Emacs, so keep them separate
+ package-user-dir (concat minemacs-local-dir "elpa-" (if (featurep 'neomacs) "neomacs" "emacs") "/")
  ;; Package archives, the user can change these in "early-config.el" or "init-tweaks.el"
  package-archives '(("melpa" . "https://melpa.org/packages/")
                     ("gnu" . "https://elpa.gnu.org/packages/")
