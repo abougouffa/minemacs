@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2025-08-29
-;; Last modified: 2026-11-21
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -20,7 +20,7 @@
 ;; Fully-fledged terminal emulator inside Emacs based on "libvterm"
 (use-package vterm
   :ensure t
-  :when (and (not (featurep 'os/win)) (featurep 'feat/modules))
+  :when (and (not (minemacs-feature-p 'os/win)) (minemacs-feature-p 'feat/modules))
   :hook
   (minemacs-build-functions . vterm-module-compile)
   (vterm-mode . compilation-shell-minor-mode)
@@ -39,7 +39,7 @@
 ;; Managing multiple vterm buffers in Emacs
 (use-package multi-vterm
   :ensure t
-  :when (and (not (featurep 'os/win)) (featurep 'feat/modules))
+  :when (and (not (minemacs-feature-p 'os/win)) (minemacs-feature-p 'feat/modules))
   :bind (([remap project-shell] . multi-vterm-project)
          ([f1] . +multi-vterm-toggle-dwim)
          :map vterm-mode-map ([f1] . +multi-vterm-toggle-dwim))

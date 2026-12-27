@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "noqryunx.obhtbhssn@cneebg.pbz")
 ;; Created: 2026-12-23
-;; Last modified: 2026-12-23
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -19,7 +19,7 @@
   :preface
   ;; Allow `package-vc' to run the build command of `lspce' (builds the Rust module)
   (+package-vc-allow-build-commands 'lspce)
-  :when (and (featurep 'feat/modules) (not (featurep 'os/win)))
+  :when (and (minemacs-feature-p 'feat/modules) (not (minemacs-feature-p 'os/win)))
   :config
   (+defun +lspce-clangd-params () (string-join (cdr (+eglot-clangd-contact nil (project-current))) " "))
   (setcdr (assoc "C" lspce-server-programs) (list "clangd" #'+lspce-clangd-params)))

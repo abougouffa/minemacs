@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "noqryunx.obhtbhssn@cneebg.pbz")
 ;; Created: 2025-10-23
-;; Last modified: 2026-11-21
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -15,7 +15,7 @@
 (use-package envrc
   :ensure t
   :hook (minemacs-first-file . envrc-global-mode)
-  :when (and (not (featurep 'os/win)) (executable-find "direnv"))
+  :when (and (not (minemacs-feature-p 'os/win)) (executable-find "direnv"))
   :custom
   (envrc-debug minemacs-debug-p)
   (envrc-remote t)

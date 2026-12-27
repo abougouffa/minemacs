@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-12-26
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -172,7 +172,7 @@ When in a project, toggle `ghostel-project', else, toggle `ghostel'."
 (use-package pet
   :ensure t
   :when (and (or (executable-find "dasel") (executable-find "yq"))
-             (or (featurep 'feat/sqlite3) (executable-find "sqlite3")))
+             (or (minemacs-feature-p 'feat/sqlite) (executable-find "sqlite3")))
   :init
   ;; BUG: When accessing files via ADB, `pet-mode' fails at some stage because
   ;; `tramp' isn't able to give a relavant information in
@@ -194,7 +194,7 @@ When in a project, toggle `ghostel-project', else, toggle `ghostel'."
 ;; Mount/umount gocryptfs vaults from Emacs
 (use-package gocryptfs
   :vc (:url "https://github.com/abougouffa/emacs-gocryptfs")
-  :when (or (featurep 'os/linux) (featurep 'os/bsd))
+  :when (or (minemacs-feature-p 'os/linux) (minemacs-feature-p 'os/bsd))
   :bind (:map minemacs-open-thing-map ("e" . gocryptfs-toggle-mount)))
 
 

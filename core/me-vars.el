@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-12-26
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -147,6 +147,8 @@ used (all small case, or title case):
               (t 'os/unknown))
         (when (and (fboundp 'treesit-available-p) (treesit-available-p))
           'feat/tree-sitter)
+        (when (and (fboundp 'sqlite-version) (sqlite-version))
+          'feat/sqlite)
         (when (bound-and-true-p module-file-suffix)
           'feat/modules)))
 

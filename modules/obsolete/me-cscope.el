@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa  (rot13 "noqryunx.obhtbhssn@tznvy.pbz")
 ;; Created: 2025-07-09
-;; Last modified: 2026-11-21
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -14,7 +14,7 @@
 ;; Cscope interface for Emacs
 (use-package xcscope
   :ensure t
-  :unless (featurep 'os/win)
+  :unless (minemacs-feature-p 'os/win)
   :commands (cscope-create-list-of-files-to-index cscope-index-files)
   :custom
   (cscope-option-do-not-update-database t)
