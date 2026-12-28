@@ -58,7 +58,7 @@ When in a project, toggle `eat-project', else, toggle `eat'."
   (minemacs-lazy . ghostel-compile-global-mode)
   (minemacs-lazy . ghostel-comint-global-mode)
   :custom
-  (ghostel-module-auto-install (if (or (minemacs-feature-p 'arch/x86_64) (minemacs-feature-p 'arch/aarch64)) 'download 'compile))
+  (ghostel-module-auto-install (if (minemacs-feature-p 'arch/x86_64 'arch/aarch64) 'download 'compile))
   :init
   (+def-dedicated-tab! ghostel :exit-hook ghostel-exit-functions)
   (+super-project-define-commands 'ghostel-project)
@@ -100,7 +100,7 @@ When in a project, toggle `ghostel-project', else, toggle `ghostel'."
 ;; Launch system applications from Emacs
 (use-package xdg-launcher
   :vc (:url "https://github.com/emacs-exwm/xdg-launcher")
-  :when (or (minemacs-feature-p 'os/linux) (minemacs-feature-p 'os/bsd))
+  :when (minemacs-feature-p 'os/linux 'os/bsd)
   :bind (:map minemacs-open-thing-map ("a" . xdg-launcher-run-app))
   :config
   (when (featurep 'eat)
@@ -194,7 +194,7 @@ When in a project, toggle `ghostel-project', else, toggle `ghostel'."
 ;; Mount/umount gocryptfs vaults from Emacs
 (use-package gocryptfs
   :vc (:url "https://github.com/abougouffa/emacs-gocryptfs")
-  :when (or (minemacs-feature-p 'os/linux) (minemacs-feature-p 'os/bsd))
+  :when (minemacs-feature-p 'os/linux 'os/bsd)
   :bind (:map minemacs-open-thing-map ("e" . gocryptfs-toggle-mount)))
 
 

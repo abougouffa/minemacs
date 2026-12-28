@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2023-11-29
-;; Last modified: 2026-12-26
+;; Last modified: 2026-12-28
 
 ;;; Commentary:
 
@@ -16,6 +16,8 @@
 (require 'rx)
 
 (autoload 'cl-loop "cl-macs" nil nil 'macro)
+(autoload 'seq-some "seq")
+(autoload 'seq-every-p "seq")
 
 
 
@@ -182,8 +184,13 @@ The messages are still printed to *Messages* buffer."
   (run-hooks 'minemacs-after-load-theme-hook))
 
 (defun minemacs-feature-p (&rest features)
-  "Return non-nil when all FEATURES are available."
-  (all (lambda (feature) (memq feature minemacs-features)) features))
+  "Return non-nil when any of the FEATURES is available.
+
+When the first item is `:and', it returns non-nil only when all the
+features are available."
+  (let* ((all-feats (eq (car features) :and))
+         (features (if all-feats (cdr features) features)))
+    (and (funcall (if all-feats #'seq-every-p #'seq-some) (+apply-partially-right #'memq minemacs-features) features) t)))
 
 (defmacro +defun (name arglist &rest body)
   "Like `defun', but returns the function NAME."
