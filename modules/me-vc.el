@@ -4,7 +4,7 @@
 
 ;; Author: Abdelhak Bougouffa (rot13 "nobhtbhssn@srqbencebwrpg.bet")
 ;; Created: 2022-10-02
-;; Last modified: 2026-11-30
+;; Last modified: 2026-12-29
 
 ;;; Commentary:
 
@@ -79,7 +79,9 @@
           ("M-_" . magit-gerrit-dispatch))
   :custom
   (magit-gerrit-backend 'rest)
-  (magit-gerrit-async-reviews t))
+  (magit-gerrit-async-reviews t)
+  :config
+  (magit-gerrit-repotool-mode 1))
 
 
 ;; Store EIEIO objects using EmacSQL
